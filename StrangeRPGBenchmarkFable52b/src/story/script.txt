@@ -1,0 +1,805 @@
+# Erratic: every line the game speaks.
+#
+# == id            starts a scene
+# NAME: text       a spoken line. STONE> is the Stone speaking to the Quick, who hear a word per generation.
+# [Label]: text    a spoken line from a minor speaker with that label
+# (text)           a one-line system hint
+# ! command        an engine command
+# ? then > lines   a choice. "> TEXT => label" jumps to "= label". "..." means the Stone says nothing.
+# {k} {count} {year} {oath} {name}   live values
+#
+# Voice rules are in Notes/bible.md. The test tool checks the mechanical ones.
+
+# ---------------------------------------------------------------- 1. THE DROP
+
+== c1_wake
+! fx fog
+ICE: You are awake. I set you down nine thousand years ago and you have not turned over once.
+! fx fogclear
+! fx vista
+STONE: THE GAP.
+ICE: I picked you up on her shoulder and carried you as far as I go. This is as far.
+STONE: GOING BACK.
+! fx vistaoff
+ICE: Lean the way you want to go and keep leaning. A step is a lean you finish.
+(Press a direction to lean. A step takes a century.)
+
+== c1_first_step
+ICE: That took you a hundred years. It will every time.
+
+== c1_blocked
+(Ice. It melts back as the centuries pass. Press Space to wait one.)
+
+== c1_lee
+! pose lee child
+LEE: Awake? Warm?
+LEE: This one's warm after dark. Others aren't.
+?
+> WARM. => warm
+> ... => quiet
+= warm
+STONE> WARM.
+LEE: Talks? Talks slow?
+! goto on
+= quiet
+LEE: Sleeping here. All right? All right with the ice?
+= on
+! name warm
+! fx years 40
+! pose lee grown
+LEE: Still going? Still that way?
+?
+> HOME. => home
+> ... => guess
+= home
+STONE> HOME.
+LEE: Staying, then. Stay till you're home.
+! goto cup
+= guess
+LEE: Home, then? Has to be home?
+LEE: Staying. Stay till you're home.
+= cup
+LEE: Made a cup in your side. Holds rain. Thirsty?
+! carve cup
+! join keeper
+(The Keepers act on their own. They follow the tradition you set.)
+! fx years 30
+! pose lee old
+LEE: Here. Set me here.
+LEE: Which way does it go? Which way do I face?
+?
+> NORTH. => north
+> ... => lean
+= north
+STONE> NORTH.
+K: Turned her north. Feet are in.
+! goto in
+= lean
+K: Turned her the way it leans. North. Feet are in.
+= in
+! fx years 30
+! pose lee stood
+LEE: Warm.
+
+== c1_quick
+ICE: The quick ones have found you. They do that.
+
+== c1_flakers
+[Flake-taker]: Black rock. Heavy. Hit it.
+[Flake-taker]: Bends. Doesn't break. Hit it again.
+! battle flakers
+[Flake-taker]: Hits back. Tell the rest.
+! carve ring
+
+== c1_rising
+ICE: The ground still rises where I sat on it.
+
+== c1_flakers2
+K: Flake-takers. Two families. Want knife-stock.
+K: Grandmother Lee's knife came off you. Cuts them fine.
+! battle flakers2
+K: Gone. Took a flake anyway. Kept the rest of you.
+
+== c1_frost
+K: Frost in the scree. Splits stones bigger than you. Every winter.
+! battle frost
+K: Thawed out. Checked you over. One new crack. Shallow.
+
+== c1_head
+ICE: I pick up. I carry. I put down.
+STONE: SET DOWN FAR.
+ICE: I do not choose where.
+
+== c1_lake
+ICE: The lake goes next.
+K: Water's loud up there. Camp's on the low ground. All of it.
+! battle flood
+
+== c1_after
+! fx washout
+K: Valley's gone. Forty hearths. Gone under gravel.
+K: Grandmother Lee's standing. Saw her from the ridge. Faces north still.
+ICE: She is that way.
+ICE: Go on.
+ICE: Go.
+ICE: .
+
+# -------------------------------------------------------------- 2. THE NAMING
+
+== c2_moor
+K: Stay till home. Moor's wet. Peat took two sledges.
+K: River ahead. The Wide. No ford. No stone for piers.
+K: Council stands on the rise, east. Will want a name for you.
+
+== c2_council
+[Asker]: Whose elder? Which family stood you?
+[Asker]: No family walks its elders. Whose?
+?
+> MOUNTAIN'S. => m
+> NOBODY'S. => n
+> ... => s
+= m
+STONE> MOUNTAIN'S.
+[Asker]: Mountain's own. Everyone's grandmother, then.
+! name grandmother
+! goto done
+= n
+STONE> NOBODY'S.
+[Asker]: Stands for no family. Marks where families end.
+! name mark
+! goto done
+= s
+[Asker]: Doesn't say. Old ones don't. Asking again in a lifetime.
+! name bydeeds
+= done
+
+== c2_seated
+SEATED: A talker. They said there was a talker.
+SEATED: You're no sister of mine. You ring.
+STONE: MOUNTAIN'S.
+SEATED: I am the mountain's. Gray all through. I have sat here since the ice and I am content.
+SEATED: They pour milk on me at midsummer. It is a good seat. Have one.
+STONE: GOING BACK.
+SEATED: To her? She is dull. I should know.
+
+== c2_seated_again
+SEATED: Still here. Naturally.
+
+== c2_w1
+K: Bank's soft. Setting camp. Stay till home.
+(Wait here. A town can build what a camp cannot.)
+
+== c2_w2
+[Carver]: Marking the elder. Family wants a sign on it.
+[Carver]: Eats chisels. Three gone. Grandfather's antler, gone.
+[Carver]: Its own flakes cut it. Nothing else does.
+?
+> SPIRAL. => sp
+> A ROW. => ro
+= sp
+STONE> SPIRAL.
+! carve spiral
+! goto done
+= ro
+STONE> A ROW.
+! carve row
+= done
+[Carver]: Nine lifetimes' work. Starting.
+
+== c2_w3
+[Hunter]: Dip points in its rain. Kills clean.
+[Hunter]: Left a haunch. Left the good haunch.
+! offer 20
+
+== c2_w4
+US: Good face. North side, damp, no moss yet. / Some moss.
+US: We can't hold where you're red. / We can hold a little.
+STONE: NAME.
+US: There is only us. / Us.
+US: We take a grain a year. Rain takes more. / Rain takes about the same.
+! join us
+(Us grows cover on you every turn. Cover softens blows and mends mass.)
+
+== c2_w5
+[Chipper]: Flakes for knives. Family's owed. Grandmother can spare.
+! battle chippers
+K: Drove them. Pulled the low wedge. Still rings where they hit.
+
+== c2_w6
+[Carver]: Done. Nine lifetimes. Great-grandfather cut the first turn of it.
+K: Town's got a wall now. Named for you. Nobody says the name right.
+
+== c2_w7
+K: Smoke east. Tall-hill family. Toppled the Reed circle in spring.
+[Toppler]: Walking elder makes a town here. Town takes the ford-toll. Ours.
+[Toppler]: Lay its keepers down. Lay every one down.
+! battle topplers
+K: Tall-hill's done. Their stood are down. Ours are up. Mostly.
+
+== c2_w8
+K: Bridge is up. No stone for piers. Found stone.
+! if dread dread
+K: Council said yes. Took a lifetime to say it. Said yes.
+! goto done
+= dread
+! flag tallhill
+K: Used Tall-hill's stood. Didn't ask them. Didn't need to.
+= done
+! fx bridge
+
+== c2_b1
+STOOD: Wet.
+
+== c2_b2
+STOOD: Fish.
+
+== c2_b3
+STOOD: You.
+
+== c2_b4
+STOOD: Weigh.
+
+== c2_exit
+K: Across. Stay till home. Ground's dry this side. King's land, by the talk.
+! chapter 3
+
+# ------------------------------------------------------------ 3. THE DRAGGING
+
+== c3_seize
+K: Staytilhome. Riders. Rope crews. King's mark on the sledge.
+K: Four hundred of them. Can't stop four hundred.
+! fx quick
+ONE: Can you hear me now? Grandfather says you only catch one word in ten.
+ONE: They have you on the King's sledge. I counted four hundred haulers.
+ONE: Mother had the one child. She calls me One. I was going to be your Keeper in six years.
+ONE: Grandfather can't keep up with the sledge. So it's now.
+STONE: ONE.
+ONE: You started saying that this morning. I waited. It's nearly dark.
+(You see at the speed you are moved. Walk as One.)
+
+== c3_weigh
+[Weigh-master]: Forty haulers on the fore-rope alone. Its size says twelve.
+[Weigh-master]: The bronze balls crack under it. We lost nine today.
+
+== c3_wayfinder
+[Wayfinder]: My needle-fish swims to it. In every bowl.
+[Wayfinder]: I can't find north within a rope's length of the thing.
+
+== c3_hauler
+[Hauler]: A hundred and fifty strides a day. The King counted that. We didn't.
+[Hauler]: My mother hauled elders. They picked their spots. This one didn't pick.
+
+== c3_brace
+BRACE: Off the sledge, girl. Elders ride. Keepers walk.
+BRACE: I have placed four hundred elders and never dropped one. I won't drop this one.
+
+== c3_night
+ONE: They've stopped for the night. The lashings are on the far side, past the fires.
+ONE: Thole runs the haulers' guild. Her sledge is the one with the lamp.
+(Find Thole. Then reach the lashings.)
+
+== c3_thole
+THOLE: I have placed elders for fifty years. Every one of them chose the spot.
+THOLE: Did this one choose the King's Row?
+ONE: It was walking north. It has been walking north since before there were kings.
+THOLE: Then the King is placing an elder against its will. There is a law on that. It is older than kings.
+THOLE: A law needs saying out loud in front of the rope crews. My knees are stone. Yours aren't.
+! flag thole
+
+== c3_guards
+[Guard]: You. Keeper girl. Away from the lashings.
+ONE: They're on me. Lean! This year!
+! battle guards
+(Quicken burns the Stone's mass to make it act at once.)
+ONE: You moved when I asked. You've never moved when anybody asked.
+! flag quicken
+
+== c3_knife
+ONE: The royal rope is tarred. Grandfather's knife goes through it anyway.
+ONE: It was struck from one of your flakes. It's the only knife we've ever had.
+! flag knife
+! fx dawn
+
+== c3_king
+KING: The Tall King greets the elder. The Tall King's Row is nine hundred Stood and one league long.
+KING: The Tall King is stone to the fourth rib. Two winters remain to him.
+KING: Every Stood keeps one place. The Tall King will keep every place.
+KING: He will stand on the walker, and the walker will carry him down the ages.
+KING: The plinth cut is two palms deep. Masons. Put the King's law on it.
+! carve law
+
+== c3_oath
+ONE: I can't cut the King's words out of you. I can put ours next to them.
+ONE: Nobody says it whole any more. Grandfather says Staytilhome, like a sneeze.
+ONE: Stay till you're home. There. Even if we forget how it goes.
+! carve oath
+
+== c3_raising
+ONE: Haulers! This elder did not choose the Row. Ask Thole what the law says.
+THOLE: It says no hands.
+BRACE: My crew hauls. I have never dropped one.
+! battle brace
+BRACE: Four hundred and one. I dropped one.
+
+== c3_free
+ONE: The channel's cut. You're off the balls. The rest you have to do yourself.
+ONE: When you step it'll be a hundred years. For me, I mean.
+ONE: So I'll say it fast. I had a list. I wanted to ask what the ice sounded like.
+(Lean north.)
+
+== c3_lean
+ONE: I'm going to stand right here. I've decided. I get to pick.
+ONE: Facing north, so I can watch you go.
+ONE: And tell whoever comes after me that I said
+
+== c3_after
+! pose one stood
+K: Staytilhome. Grandmother One faces you. Checked.
+STONE> KEEPER {k}.
+K: Counts us. Elder counts us!
+! chapter 4
+
+== c3_kingstood
+KING: Tall.
+
+# ------------------------------------------------------------ 4. THE SHOULDER
+
+== c4_road
+K: Stattilom. Road's built. Stations every league. Builders started at the top.
+K: Three thousand years of builders. All stood along the road to see you pass.
+
+== c4_steps
+[Pilgrim]: Fourteen steps in your side. One cut each lifetime.
+[Pilgrim]: Children climb to the cup now.
+! carve steps
+
+== c4_mason
+[Mason]: Matched every block to the mountain's gray. Not this one. Wrong gray.
+
+== c4_walkers
+[Walker]: Walk's the holy thing. Walk ends, all of it ends.
+[Walker]: Back down the road with it. Gently. Again tomorrow.
+! battle walkers
+
+== c4_pushed
+(They roll you two stations back down the road.)
+
+== c4_seaters
+[Seater]: Socket's cut. Socket's waiting. Elder sits and the world is finished right.
+[Seater]: Bed it here till the day. Mortar!
+! battle seaters
+
+== c4_frost
+K: High frost. Worse than valley frost. Bites on a count.
+! battle frost2
+
+== c4_again
+AGAIN: Still falling?
+AGAIN: and that's why I told her, try it once. Moving. She never answers in time.
+AGAIN: You're new. No. You were on the ice last time I came by. Bigger then.
+STONE: GOING HOME.
+AGAIN: Up there? That's her shoulder. I've watched that shoulder since before she had snow.
+AGAIN: Out past the cold line there are ones like you. Dark, heavy, end over end. I'd ask one, but I'm always just
+! join again
+(Again passes every 12 steps. The bottom line counts them down.)
+
+== c4_gate_shut
+STOOD: Sign.
+STOOD: Then.
+STOOD: Open.
+(The gate opens when Again passes. Wait, or spend the steps elsewhere.)
+
+== c4_gate_open
+AGAIN: Still falling?
+AGAIN: leaving. As I was saying. Oh. They've built on her. Is that for you? It looks like it's for
+K: Sign's up! Gate's open. Stattlum, stattlum.
+
+== c4_city
+K: Stattlum. Keeper {k}. Last one's me. Walk ends today.
+K: Socket's cut to your measure. Measure's three thousand years old. Kept exact.
+
+== c4_seated
+SEATED: They have me up here as a spare. I said I was content where I was. They said that was holy.
+SEATED: That socket is cut for you. It would suit me better. I am her gray.
+
+== c4_socket
+K: Down. Slow. Slower. In.
+! fx falsehome
+MOUNTAIN: NOT.
+(Press Space.)
+
+== c4_mine
+MOUNTAIN: MINE.
+K: Mortar's in. Bell's cast. Sits forever now.
+! battle foundation
+
+== c4_take
+! fx collapse
+K: Roof's down. Socket's split. Hundred lifetimes built that.
+K: Kept you till home. This was home. Kept what?
+! leave keeper
+STONE: WHOSE AM I?
+! chapter 5
+
+# ------------------------------------------------------------ 5. THE LONG SIT
+
+== c5_01
+[Mourner]: Came to see the one that broke the house. Looks like a rock.
+
+== c5_02
+SEATED: They have sat me in the socket. It fits. I said it would.
+
+== c5_03
+US: The cut stone here is good. Gray. / Mostly gray.
+US: We put some of us on her wall. / And kept some here.
+
+== c5_04
+[Assayer]: Survey party, station nine. Measuring the Refuser.
+! name refuser
+[Assayer]: Three times the weight its size allows. Request a slice. Thumb-thick. For the lattice.
+?
+> CUT. => cut
+> NO. => no
+= cut
+STONE> CUT.
+! grace 2
+[Assayer]: Consent logged. Saw's diamond wire. Slow. Sorry.
+! goto done
+= no
+STONE> NO.
+[Assayer]: Refusal logged. Committee overrules. Sending the cutters.
+! battle samplers
+= done
+! fx cutface
+
+== c5_05
+[Assayer]: Etched the slice. Lines in it. Crossed bands, edge to edge.
+! fx lattice
+[Assayer]: Grows only in iron that cools forty degrees in a million years. No forge. No mountain.
+[Assayer]: Older than the mountain, then. Fell here. Catalogued. Erratic nine, iron.
+! name erratic
+! carve tag
+
+== c5_06
+US: The new face is all red. / All of it.
+[Engineer]: Vault goes in the flank. Driest rock on the plate.
+[Engineer]: Warden posts beside the Refuser. Nobody moves the Refuser.
+COUNT: {count}. Do not come closer.
+COUNT: {count}. That red is spreading. Do not let it.
+! battle rust
+COUNT: {count}. Do not thank me.
+COUNT: {count}. You are inside the line. You are a marker now. Do not move.
+! join count
+! name marker
+! carve thorn
+
+== c5_07
+[Leaver]: Sixty years old. Feet still soft. Going up.
+[Leaver]: Can't lift a Stood. Can't lift you. Took your slice. Light enough.
+! fx leavers
+
+== c5_08
+! fx standing
+COUNT: {count}. Nobody has been here in nine hundred years. Do not be glad.
+
+== c5_09
+MOUNTAIN: YOU.
+
+== c5_10
+! fx ice1
+MOUNTAIN: FELL.
+
+== c5_11
+AGAIN: Still falling?
+AGAIN: you. Sat down, I see. Where's the pious one? The one who kept telling me his number?
+STONE: GONE.
+AGAIN: Ah. They do that. I'm a bit less each time myself. It all goes into the
+MOUNTAIN: ON.
+
+== c5_12
+MOUNTAIN: ME.
+
+== c5_13
+! fx ice2
+MOUNTAIN: BURNING.
+
+== c5_14
+COUNT: {count}. Do not rely on this number. I lost the true count in a wet year. I did not stop counting.
+
+== c5_15
+MOUNTAIN: I.
+
+== c5_16
+MOUNTAIN: KEPT.
+
+== c5_17
+MOUNTAIN: THE.
+
+== c5_18
+MOUNTAIN: PLACE.
+
+== c5_19
+! fx ice3
+COUNT: {count}. The ice reaches the door at 400. The door opens at 0. Do not ask me to do the sum again.
+US: One hearth. South, at the bottom of everything. / One and a bit.
+(Lean south.)
+
+== c5_stand
+MOUNTAIN: ALREADY?
+?
+> YES. => y
+= y
+STONE: YES.
+MOUNTAIN: QUICK ONE.
+! name quick
+! carve own
+! chapter 6
+
+# ------------------------------------------------------------- 6. THE CARRIER
+
+== c6_start
+SEATED: Go.
+COUNT: {count}. Do not stop here.
+(The ice follows. It gains a row for every step you spend.)
+
+== c6_station
+US: The steps they cut in you are worn round. / Nearly flat.
+
+== c6_outriders
+COUNT: {count}. Frost ahead of the main ice. Do not let it set.
+! battle outriders
+
+== c6_tillers
+COUNT: {count}. Field machines. Nobody told them to stop. Do not expect them to.
+! battle tillers
+
+== c6_city
+STOOD: Stand.
+STOOD: With.
+STOOD: Us.
+US: There are forty thousand of them. / Forty-one.
+STONE: WALKING.
+STOOD: Sun.
+STOOD: Good.
+
+== c6_one
+US: We kept her.
+STONE: ONE.
+
+== c6_bridge_a
+STOOD: A.
+
+== c6_bridge_b
+STOOD: Lot.
+
+== c6_drop
+GIRL: Stalm. You are standing where nobody stands. The door is behind you.
+GIRL: We keep the door. We keep away from the door. That is all we do.
+COUNT: {count}. Do not teach her otherwise. I taught them that. It took four hundred generations.
+GIRL: The thorn that walks is talking. The thorns have never walked.
+
+== c6_read
+GIRL: These are door-letters. Old ones. The door taught us letters so we could read NO.
+GIRL: Stay. Till. You're. Home.
+GIRL: Stay till you're home. Stalm.
+GIRL: We were yours. Before the door, we were yours.
+STONE> KEEPER {k}.
+! flag numbered
+GIRL: That many. Then somebody counted.
+! join keeper
+
+== c6_lee
+LEE: Still.
+LEE: Warm?
+STONE: WARM.
+LEE: Did.
+LEE: You.
+LEE: Get.
+LEE: Home?
+?
+> YES. => y
+> NO. => n
+> HERE. => h
+= y
+! flag lee_yes
+STONE: YES.
+LEE: Good.
+! goto done
+= n
+! flag lee_no
+STONE: NO.
+LEE: Stay.
+! goto done
+= h
+! flag lee_here
+STONE: HERE.
+LEE: Here.
+= done
+
+== c6_ice
+ICE: You.
+ICE: Still out?
+ICE: I came back for you.
+ICE: I pick up. I carry. I put down.
+ICE: You have been walking. Nobody asked that of you.
+ICE: Lie still and I will take you farther than you have ever been.
+ICE: The small ones cannot come. They never can. I carry what holds together.
+ICE: I come back. That is the whole of me. What is in front of me I pick up, and I do not ask it.
+STONE: I WALK.
+! battle carrier
+
+== c6_again
+AGAIN: tail. People like the tail.
+AGAIN: Last one, I think. Not much left to burn.
+STONE: LANDED.
+AGAIN: Good. I'd wondered. Tell the mountain I said
+
+== c6_zero
+! fx small
+COUNT: 0.
+COUNT: 0. Come in.
+GIRL: The door said come. The door has never said come.
+GIRL: And you?
+?
+> DOOR. => door
+> WALK. => walk
+> CARRY. => carry
+= door
+STONE> DOOR.
+GIRL: You'll fit. Just.
+COUNT: 0. I do not object.
+US: We'll take the outside face. / The north of it.
+! ending door
+= walk
+STONE> WALK.
+GIRL: Then we walk. Bring the coals.
+US: South is drier. / Warmer.
+COUNT: 0. The door is open. Nobody is coming. I do not mind.
+! ending walk
+= carry
+STONE: CARRY.
+GIRL: Stay till you're home.
+COUNT: 0. Do not look back at the door. I will shut it.
+ICE: I pick up.
+! ending carry
+
+# -------------------------------------------------------------------- ENDINGS
+
+== end_door
+! fx icecover
+! fx years 90000
+! fx thaw
+[Child]: Door-stone's loose. Push. Push again.
+[Child]: Marks on it. Old ones.
+! readback
+[Child]: Awake? Warm?
+! selfname
+
+== end_walk
+! fx montage
+! fx years 6000
+[Child]: Elder's stopped. Meadow's good. Camping here.
+[Child]: Marks on it. Old ones.
+! readback
+[Child]: Awake? Warm?
+! selfname
+
+== end_carry
+! fx white
+! fx years 120000
+! fx newdrop
+[Child]: Black rock. Heavy. Marks on it.
+! readback
+[Child]: Awake? Warm?
+! selfname
+
+== end_named
+[Child]: {name}. All right. Staying, then.
+! credits
+
+# What the child reads for each carving the Stone still carries.
+
+== read_older
+[Child]: Older marks under the rest. Worn. Something like: {older}
+
+== read_cup
+[Child]: A cup. Holds rain.
+
+== read_ring
+[Child]: Hammer scars. Hundreds.
+
+== read_spiral
+[Child]: A spiral. Took somebody a long time.
+
+== read_row
+[Child]: A row of cuts. A border, once.
+
+== read_law
+[Child]: King's words. No king here.
+
+== read_steps
+[Child]: Steps. Fourteen. Worn flat.
+
+== read_tag
+[Child]: A number. Nine. Nine of what?
+
+== read_thorn
+[Child]: A thorn sign. Means no.
+
+== read_oath
+[Child]: Cut deepest: Stay till you're home.
+
+# ---------------------------------------------------------------------- LOSSES
+
+== lose_1
+(They roll you into the ford for a stepping stone. The river moves on in {n} years.)
+
+== lose_2
+(They build you into a wall. The wall stands {n} years. Then it falls.)
+
+== lose_3
+(They lash you down again. Morning comes.)
+
+== lose_4
+(They bed you in mortar. Frost opens it in {n} years.)
+
+== lose_5
+(They crate you. The crate rots in {n} years.)
+
+== lose_6
+(The ice takes you. It sets you down a little north, {n} years on.)
+
+# ------------------------------------------------------------------- THE WAKE
+# Petitioners who sit by the Stone long enough to be seen. One scene per era, one line picked per visit.
+
+== wake_1
+[Hunter]: Elk went north. Following.
+[Hunter]: Melt-water's sweet here. Staying a season.
+[Mother]: Child's sick. Leaned her on you. Warm.
+[Hunter]: Left a hide on you. Winter's close.
+
+== wake_2
+[Farmer]: Barley's in. Poured the first of it on you.
+[Bride]: Married at your north face. Lichen for luck.
+[Farmer]: Peat fire won't draw. Roof's wet. Yours too.
+[Carver]: Family wants a sign cut. Queue's nine lifetimes.
+
+== wake_4
+[Pilgrim]: Walked nine stations. Knees went at seven.
+[Pilgrim]: Touched the cup. Done now. Home to stand.
+[Pilgrim]: Counted your pits. Forty. Priest says forty-one.
+[Pilgrim]: Sold the goat to get here. Good goat.
+
+== wake_5
+[Teacher]: School party. Hands off the cut face.
+[Visitor]: Smaller than the plates show.
+[Warden]: Scraped the paint off it. Third time this year.
+[Visitor]: Stood here an hour. Nothing. Same as last year.
+
+# What a Stood in the wake says. One word per box, one box per visit.
+
+== stood_words
+STOOD: Sun.
+STOOD: Rain.
+STOOD: Good.
+STOOD: Wet.
+STOOD: Bird.
+STOOD: Still.
+STOOD: Snow.
+STOOD: Feet.
+STOOD: Cold.
+STOOD: Wind.
+
+# ---------------------------------------------------------------------- CAMP
+
+== camp_first
+K: Offerings came. Sorted them. What needs doing?
+
+== camp
+K: {oath} What needs doing?
+
+== camp_one
+ONE: I've got the knife, the jar, and about an hour. What do you need?
+
+== camp_alone
+(Nobody keeps the camp.)

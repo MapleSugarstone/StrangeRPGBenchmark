@@ -1,0 +1,20 @@
+{
+  "name": "erratic",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A tile role-playing game about a boulder that walks one step a century.",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "serve": "node scripts/serve.mjs",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "tools": "node scripts/build.mjs --tools",
+    "test": "node scripts/build.mjs --tools && node dist-tools/test.js",
+    "sim": "node scripts/build.mjs --tools && node dist-tools/sim.js"
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.43",
+    "esbuild": "^0.25.0",
+    "typescript": "^5.6.0"
+  }
+}

@@ -548,6 +548,46 @@
       "chapters": 6,
       "blurb": "Past the last sheet of the map, ground is two things at once until someone measures it. Perch carries a chain for the Office of Survey and plays a board game for land against four rivals: sketch tiles, measure them, peg them, and make deals that nobody enforces. Each rival follows rules you can read and remembers what you did. Whoever closes a sheet picks what counts on the next one, so no two campaigns run the same. One to four people can play a single sheet.",
       "controls": "Arrows or WASD move your pawn. Z, Enter, or Space opens your actions and confirms. X or Esc goes back. Tab shows rivals and rules. E ends your turn. R opens the rules. Hold Shift to hurry the rivals. M mutes. Clicking works too."
+    },
+    {
+      "id": "erratic",
+      "title": "Erratic",
+      "model": "Claude Fable 5.2",
+      "effort": "Max",
+      "folder": "StrangeRPGBenchmarkFable52b",
+      "status": "playable",
+      "build": {
+        "command": "npm run build",
+        "dist": "dist",
+        "exclude": [
+          "harness.js"
+        ]
+      },
+      "colors": {
+        "accent": "#f6d55c",
+        "ink": "#0d0b12"
+      },
+      "hero": {
+        "name": "The Stone",
+        "role": "A boulder that walks one step a century",
+        "sprite": "menu/art/erratic-hero.png",
+        "forms": [
+          "menu/art/erratic-hero.png",
+          "menu/art/erratic-hero-worn.png",
+          "menu/art/erratic-hero-lichen.png",
+          "menu/art/erratic-hero-cut.png",
+          "menu/art/erratic-hero-small.png"
+        ]
+      },
+      "scene": "menu/art/erratic-bridge.png",
+      "shots": [
+        "menu/art/erratic-fight.png",
+        "menu/art/erratic-sit.png",
+        "menu/art/erratic-title.png"
+      ],
+      "chapters": 6,
+      "blurb": "A glacier dropped the Stone far from the mountain it believes it broke from, and it walks home one step a century. Camps grow into towns in the tiles it leaves and fall to ruin behind it. Enemies are families that age, stand as stone, and leave heirs who resist what killed their parents. Each people gives the Stone a name and cuts a carving into it. The game has six chapters and three endings, and the line you cut at the end weathers a little every real day.",
+      "controls": "Arrows or WASD lean one step. Space waits a century. Z or Enter confirms and talks. X or Esc opens the menu and goes back. Tab shows the goal. M mutes."
     }
   ]
 }
