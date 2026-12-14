@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TARE</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #101014; color: #a4a4b0; font: 14px/1.5 system-ui, sans-serif; }
+  main { min-height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; }
+  canvas { width: 480px; height: 480px; image-rendering: pixelated; image-rendering: crisp-edges; background: #000; outline: 1px solid #54546a; }
+  p { margin: 0; text-align: center; }
+  kbd { color: #f0ece0; font: inherit; }
+  .pad { display: none; gap: 8px; }
+  .pad button { width: 48px; height: 48px; background: #1c1c24; color: #f0ece0; border: 1px solid #54546a; font: inherit; touch-action: none; }
+  @media (pointer: coarse) { .pad { display: flex; } }
+</style>
+</head>
+<body>
+<main>
+  <canvas id="game" width="160" height="160"></canvas>
+  <p><kbd>Arrows</kbd>: move &nbsp; <kbd>Z</kbd>: choose, talk, lift &nbsp; <kbd>X</kbd>: back, menu &nbsp; <kbd>C</kbd>: step back in a puzzle room</p>
+  <div class="pad">
+    <button data-key="left">&larr;</button><button data-key="up">&uarr;</button><button data-key="down">&darr;</button><button data-key="right">&rarr;</button>
+    <button data-key="c">C</button><button data-key="b">X</button><button data-key="a">Z</button>
+  </div>
+</main>
+<script src="game.js"></script>
+</body>
+</html>

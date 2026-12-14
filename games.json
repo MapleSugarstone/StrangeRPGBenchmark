@@ -588,6 +588,45 @@
       "chapters": 6,
       "blurb": "A glacier dropped the Stone far from the mountain it believes it broke from, and it walks home one step a century. Camps grow into towns in the tiles it leaves and fall to ruin behind it. Enemies are families that age, stand as stone, and leave heirs who resist what killed their parents. Each people gives the Stone a name and cuts a carving into it. The game has six chapters and three endings, and the line you cut at the end weathers a little every real day.",
       "controls": "Arrows or WASD lean one step. Space waits a century. Z or Enter confirms and talks. X or Esc opens the menu and goes back. Tab shows the goal. M mutes."
+    },
+    {
+      "id": "tare",
+      "title": "TARE",
+      "model": "Claude Fable 5.2",
+      "effort": "Max",
+      "folder": "StrangeRPGBenchmarkFableAgain",
+      "status": "playable",
+      "golden": true,
+      "build": {
+        "command": "npm run build",
+        "dist": "dist"
+      },
+      "colors": {
+        "accent": "#5ad4c8",
+        "ink": "#0b0b12"
+      },
+      "hero": {
+        "name": "Tare",
+        "role": "Security for a village's loan. Weighs nothing.",
+        "sprite": "menu/art/tare-hero.png",
+        "forms": [
+          "menu/art/tare-hero.png",
+          "menu/art/tare-hero-light.png",
+          "menu/art/tare-hero-heavy.png"
+        ]
+      },
+      "scene": "menu/art/tare-settle.png",
+      "shots": [
+        "menu/art/tare-fight.png",
+        "menu/art/tare-flotsam.png",
+        "menu/art/tare-heap.png",
+        "menu/art/tare-sum.png",
+        "menu/art/tare-title.png"
+      ],
+      "chapters": 9,
+      "blurb": "Nothing in this world has weight of its own. Everything heavy holds its weight on loan from a dark body in the sky, and weight is the money. Tare was pledged as a baby as security for a village's loan and has never weighed anything. In a fight, light units act sooner and heavy ones hit harder, and Tare moves weight between friends and enemies. Each of the nine chapters adds a fight rule, among them ropes, floating, debt, pull, landing, burden, and par. The party ties knots on its line that each change a rule, and eight bosses stop the fight to offer terms. Volume two opens from a finished file and goes to the far side of the Lender, where four hundred years of collected weight went. The game has sixteen errands, eight puzzle rooms, seven shafts to sound with a plumb line, hidden rooms, and five endings across the two volumes.",
+      "controls": "Arrows or WASD move. Z, Enter, or Space talks, checks, lifts, and chooses. X or Esc opens the menu and goes back. Hold X to skip text. In a puzzle room, press C to step back and hold C to start again.",
+      "soundtrack": "soundtrack.js"
     }
   ]
 }

@@ -1,0 +1,22 @@
+{
+  "name": "tare",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "check": "tsc --noEmit",
+    "test": "node tests/content.test.ts && node tools/check-music.ts && node tests/ui.test.ts && node tests/sound.test.ts && node tests/puzzle.test.ts && node tools/route.ts shots 9 --noshots",
+    "music": "node tools/check-music.ts",
+    "text": "node tools/lint-text.ts",
+    "sim": "node sim/run.ts",
+    "trace": "node sim/trace.ts",
+    "lab": "node sim/lab.ts",
+    "route": "node tools/route.ts shots",
+    "play": "node tools/build.mjs && node tools/serve.cjs --open"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "esbuild": "^0.25.0",
+    "typescript": "^5.8.0"
+  }
+}

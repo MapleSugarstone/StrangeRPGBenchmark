@@ -1,0 +1,410 @@
+{
+ "marks": [
+  "Chapter 1 done: level 4, 100 grains, 6 fights, 0 losses, 2 min, party tare",
+  "Chapter 2 done: level 8, 226 grains, 14 fights, 0 losses, 3 min, party tare+ounce+dram",
+  "Chapter 3 done: level 11, 265 grains, 19 fights, 0 losses, 5 min, party tare+ounce+gram2",
+  "Chapter 4 done: level 14, 0 grains, 25 fights, 0 losses, 6 min, party tare+gram2+scruple",
+  "Chapter 5 done: level 16, 461 grains, 29 fights, 0 losses, 7 min, party tare+gram2+poise",
+  "Chapter 6 done, ending 1, back at title: level 18, 1052 grains, 32 fights, 3 losses, 9 min, party tare+gram2+hundredweight",
+  "Chapter 7 done: level 20, 1463 grains, 36 fights, 5 losses, 10 min, party tare+nought",
+  "Chapter 8 done: level 23, 1093 grains, 40 fights, 5 losses, 11 min, party tare+sixteen+nought",
+  "Chapter 9 done, struck: level 26, 1649 grains, 44 fights, 5 losses, 17 min, party tare"
+ ],
+ "rows": [
+  {
+   "enc": "c1_tut1",
+   "won": true,
+   "rounds": 2,
+   "minHp": 0.8928571428571429,
+   "lv": 1,
+   "ch": 1
+  },
+  {
+   "enc": "c1_tut2",
+   "won": true,
+   "rounds": 3.5,
+   "minHp": 0.7142857142857143,
+   "lv": 2,
+   "ch": 1
+  },
+  {
+   "enc": "s1d",
+   "won": true,
+   "rounds": 3,
+   "minHp": 0.5797101449275363,
+   "lv": 2,
+   "ch": 1
+  },
+  {
+   "enc": "s1a",
+   "won": true,
+   "rounds": 3,
+   "minHp": 0.8115942028985508,
+   "lv": 3,
+   "ch": 1
+  },
+  {
+   "enc": "s2b",
+   "won": true,
+   "rounds": 3,
+   "minHp": 0.5121951219512195,
+   "lv": 3,
+   "ch": 1
+  },
+  {
+   "enc": "c1_boss",
+   "won": true,
+   "rounds": 11.5,
+   "minHp": 0.4024390243902439,
+   "lv": 4,
+   "ch": 1
+  },
+  {
+   "enc": "c2_tut",
+   "won": true,
+   "rounds": 2.5,
+   "minHp": 0.6494845360824743,
+   "lv": 5,
+   "ch": 2
+  },
+  {
+   "enc": "f1c",
+   "won": true,
+   "rounds": 2,
+   "minHp": 0.6458333333333334,
+   "lv": 5,
+   "ch": 2
+  },
+  {
+   "enc": "f1d",
+   "won": true,
+   "rounds": 2.3333333333333335,
+   "minHp": 0.7638888888888888,
+   "lv": 6,
+   "ch": 2
+  },
+  {
+   "enc": "f1c",
+   "won": true,
+   "rounds": 2.3333333333333335,
+   "minHp": 0.7579617834394905,
+   "lv": 6,
+   "ch": 2
+  },
+  {
+   "enc": "f1d",
+   "won": true,
+   "rounds": 1.3333333333333333,
+   "minHp": 0.9506172839506173,
+   "lv": 6,
+   "ch": 2
+  },
+  {
+   "enc": "f2b",
+   "won": true,
+   "rounds": 4.333333333333333,
+   "minHp": 0.6804733727810651,
+   "lv": 7,
+   "ch": 2
+  },
+  {
+   "enc": "f2a",
+   "won": true,
+   "rounds": 3,
+   "minHp": 0.7670454545454546,
+   "lv": 7,
+   "ch": 2
+  },
+  {
+   "enc": "c2_boss",
+   "won": true,
+   "rounds": 10.333333333333334,
+   "minHp": 0.4861878453038674,
+   "lv": 8,
+   "ch": 2
+  },
+  {
+   "enc": "c3_tut",
+   "won": true,
+   "rounds": 2.3333333333333335,
+   "minHp": 0.845,
+   "lv": 8,
+   "ch": 3
+  },
+  {
+   "enc": "d1e",
+   "won": true,
+   "rounds": 3,
+   "minHp": 0.845,
+   "lv": 9,
+   "ch": 3
+  },
+  {
+   "enc": "c3_grain",
+   "won": true,
+   "rounds": 4.333333333333333,
+   "minHp": 0.7101449275362319,
+   "lv": 9,
+   "ch": 3
+  },
+  {
+   "enc": "g1c",
+   "won": true,
+   "rounds": 2.6666666666666665,
+   "minHp": 0.6376146788990825,
+   "lv": 9,
+   "ch": 3
+  },
+  {
+   "enc": "c3_boss",
+   "won": true,
+   "rounds": 13.666666666666666,
+   "minHp": 0.3348623853211009,
+   "lv": 11,
+   "ch": 3
+  },
+  {
+   "enc": "c4_tut",
+   "won": true,
+   "rounds": 2.3333333333333335,
+   "minHp": 0.8339483394833949,
+   "lv": 11,
+   "ch": 4
+  },
+  {
+   "enc": "k1c",
+   "won": true,
+   "rounds": 2.6666666666666665,
+   "minHp": 0.8081180811808119,
+   "lv": 11,
+   "ch": 4
+  },
+  {
+   "enc": "k2d",
+   "won": true,
+   "rounds": 6.333333333333333,
+   "minHp": 0.5415162454873647,
+   "lv": 12,
+   "ch": 4
+  },
+  {
+   "enc": "k2a",
+   "won": true,
+   "rounds": 4.333333333333333,
+   "minHp": 0.3024054982817869,
+   "lv": 12,
+   "ch": 4
+  },
+  {
+   "enc": "k2c",
+   "won": true,
+   "rounds": 6,
+   "minHp": 0.6094276094276094,
+   "lv": 13,
+   "ch": 4
+  },
+  {
+   "enc": "c4_boss",
+   "won": true,
+   "rounds": 25.333333333333332,
+   "minHp": 0.24838709677419354,
+   "lv": 14,
+   "ch": 4
+  },
+  {
+   "enc": "c5_tut",
+   "won": true,
+   "rounds": 2,
+   "minHp": 0.8873239436619719,
+   "lv": 14,
+   "ch": 5
+  },
+  {
+   "enc": "w2d",
+   "won": true,
+   "rounds": 4,
+   "minHp": 0.7577464788732394,
+   "lv": 14,
+   "ch": 5
+  },
+  {
+   "enc": "w2a",
+   "won": true,
+   "rounds": 3.3333333333333335,
+   "minHp": 0.8393351800554016,
+   "lv": 15,
+   "ch": 5
+  },
+  {
+   "enc": "c5_boss",
+   "won": true,
+   "rounds": 29.333333333333332,
+   "minHp": 0.26861702127659576,
+   "lv": 16,
+   "ch": 5
+  },
+  {
+   "enc": "c6_tut",
+   "won": true,
+   "rounds": 2.3333333333333335,
+   "minHp": 0.6448362720403022,
+   "lv": 16,
+   "ch": 6
+  },
+  {
+   "enc": "l2c",
+   "won": false,
+   "rounds": 0,
+   "minHp": 0,
+   "lv": 16,
+   "ch": 6
+  },
+  {
+   "enc": "l2c",
+   "won": true,
+   "rounds": 3,
+   "minHp": 0.3915094339622642,
+   "lv": 17,
+   "ch": 6
+  },
+  {
+   "enc": "c6_boss",
+   "won": false,
+   "rounds": 0,
+   "minHp": 0,
+   "lv": 17,
+   "ch": 6
+  },
+  {
+   "enc": "c6_boss",
+   "won": false,
+   "rounds": 0,
+   "minHp": 0,
+   "lv": 17,
+   "ch": 6
+  },
+  {
+   "enc": "c6_boss",
+   "won": true,
+   "rounds": 10.25,
+   "minHp": 0.08661417322834646,
+   "lv": 18,
+   "ch": 6
+  },
+  {
+   "enc": "c7_solo1",
+   "won": true,
+   "rounds": 2,
+   "minHp": 0.7919463087248322,
+   "lv": 18,
+   "ch": 7
+  },
+  {
+   "enc": "c7_solo2",
+   "won": false,
+   "rounds": 0,
+   "minHp": 0,
+   "lv": 18,
+   "ch": 7
+  },
+  {
+   "enc": "c7_solo2",
+   "won": true,
+   "rounds": 4,
+   "minHp": 0.3087248322147651,
+   "lv": 19,
+   "ch": 7
+  },
+  {
+   "enc": "c7_tut",
+   "won": true,
+   "rounds": 5.5,
+   "minHp": 0.5172413793103449,
+   "lv": 19,
+   "ch": 7
+  },
+  {
+   "enc": "c7_boss",
+   "won": false,
+   "rounds": 0,
+   "minHp": 0,
+   "lv": 19,
+   "ch": 7
+  },
+  {
+   "enc": "c7_boss",
+   "won": true,
+   "rounds": 16,
+   "minHp": 0.40344827586206894,
+   "lv": 20,
+   "ch": 7
+  },
+  {
+   "enc": "c8_tut",
+   "won": true,
+   "rounds": 1.5,
+   "minHp": 0.8250825082508251,
+   "lv": 21,
+   "ch": 8
+  },
+  {
+   "enc": "h1a",
+   "won": true,
+   "rounds": 2.5,
+   "minHp": 0.680379746835443,
+   "lv": 21,
+   "ch": 8
+  },
+  {
+   "enc": "h1d",
+   "won": true,
+   "rounds": 2.3333333333333335,
+   "minHp": 0.8275862068965517,
+   "lv": 22,
+   "ch": 8
+  },
+  {
+   "enc": "c8_boss4",
+   "won": true,
+   "rounds": 17,
+   "minHp": 0.4712041884816754,
+   "lv": 23,
+   "ch": 8
+  },
+  {
+   "enc": "c9_tut",
+   "won": true,
+   "rounds": 2,
+   "minHp": 0.9156193895870736,
+   "lv": 24,
+   "ch": 9
+  },
+  {
+   "enc": "c9_hall",
+   "won": true,
+   "rounds": 6,
+   "minHp": 0.4162348877374784,
+   "lv": 24,
+   "ch": 9
+  },
+  {
+   "enc": "e1b",
+   "won": true,
+   "rounds": 5,
+   "minHp": 0.5129533678756477,
+   "lv": 25,
+   "ch": 9
+  },
+  {
+   "enc": "c9_boss",
+   "won": true,
+   "rounds": 110.33333333333333,
+   "minHp": 0.013311148086522463,
+   "lv": 26,
+   "ch": 9
+  }
+ ],
+ "failed": "",
+ "ending": 0,
+ "cut": false
+}

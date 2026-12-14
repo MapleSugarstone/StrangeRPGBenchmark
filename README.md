@@ -17,6 +17,7 @@ This repository holds tile-based role-playing games that different AI models wro
 | Checksum | Claude Opus 5.5, Extra high | `StrangePuzzleGame` | Playable, golden |
 | Fathom | Claude Opus 5.5, Max | `StrangeRPGRobots` | Playable, diamond, in progress |
 | Spore-Weaver | Qwen 3.6 35B A3B, No thinking, through Scoobert (polished by Opus 5.5) | `OddRPG` | Playable |
+| TARE | Claude Fable 5.2, Max | `StrangeRPGBenchmarkFableAgain` | Playable, golden |
 
 ## Menu
 

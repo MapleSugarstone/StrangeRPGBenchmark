@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "tare",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["C:/Users/Krazv/Documents/StrangeRPGBenchmark/StrangeRPGBenchmarkFableAgain/tools/serve.cjs", "5273"],
+      "port": 5273
+    }
+  ]
+}
