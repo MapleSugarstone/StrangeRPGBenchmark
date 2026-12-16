@@ -627,6 +627,38 @@
       "blurb": "Nothing in this world has weight of its own. Everything heavy holds its weight on loan from a dark body in the sky, and weight is the money. Tare was pledged as a baby as security for a village's loan and has never weighed anything. In a fight, light units act sooner and heavy ones hit harder, and Tare moves weight between friends and enemies. Each of the nine chapters adds a fight rule, among them ropes, floating, debt, pull, landing, burden, and par. The party ties knots on its line that each change a rule, and eight bosses stop the fight to offer terms. Volume two opens from a finished file and goes to the far side of the Lender, where four hundred years of collected weight went. The game has sixteen errands, eight puzzle rooms, seven shafts to sound with a plumb line, hidden rooms, and five endings across the two volumes.",
       "controls": "Arrows or WASD move. Z, Enter, or Space talks, checks, lifts, and chooses. X or Esc opens the menu and goes back. Hold X to skip text. In a puzzle room, press C to step back and hold C to start again.",
       "soundtrack": "soundtrack.js"
+    },
+    {
+      "id": "hollow-sun",
+      "title": "Hollow Sun",
+      "model": "Qwen 4 35B A3B",
+      "effort": "Medium",
+      "agent": "Scoobert",
+      "polish": "Opus 5.5",
+      "polishVerb": "Patched",
+      "folder": "ScoobertRPGQwen4",
+      "status": "playable",
+      "build": {
+        "command": "npm run build",
+        "dist": "dist"
+      },
+      "colors": {
+        "accent": "#ffd75e",
+        "ink": "#05050a"
+      },
+      "hero": {
+        "name": "Wren",
+        "role": "Ember-Keeper of the Last Lamp",
+        "sprite": "menu/art/hollow-sun-hero.png"
+      },
+      "scene": "menu/art/hollow-sun-village.png",
+      "shots": [
+        "menu/art/hollow-sun-battle.png",
+        "menu/art/hollow-sun-margin.png"
+      ],
+      "chapters": 9,
+      "blurb": "Cinderhold sleeps under a sky that forgot the stars. You are Wren, Ember-Keeper of the last lamp. Your flame remembers things. Lately, it remembers loudly.",
+      "controls": "ARROWS/WASD move. Z/Enter confirm. X/Esc cancel. M party menu. B music. N sfx. Battle: Z on the sweeping marker to strike, F to focus a target, C to shift stance. Margin: Z to re-ink the faded tile you face."
     }
   ]
 }

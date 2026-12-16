@@ -1,0 +1,20 @@
+{
+  "name": "hollow-sun",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node esbuild.config.mjs && node scripts/dist.mjs",
+    "test": "node --experimental-strip-types src/sim/balance.ts && node --experimental-strip-types src/sim/fun.ts",
+    "test:balance": "node --experimental-strip-types src/sim/balance.ts",
+    "test:fun": "node --experimental-strip-types src/sim/fun.ts",
+    "test:sprites": "node --experimental-strip-types src/sim/spriteAudit.ts",
+    "watch": "node esbuild.config.mjs --watch",
+    "test:maps": "node --experimental-strip-types src/sim/mapAudit.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "esbuild": "^0.24.0",
+    "typescript": "^5.6.0"
+  }
+}
